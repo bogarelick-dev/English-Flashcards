@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>Advanced English Vocabulary · FSRS-6</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#202838;background:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0}
+.app{max-width:850px;margin:auto;padding:20px 14px 40px}
+header,.row,.actions,nav{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:1.35rem;margin:0}
+h2{font-size:1.08rem;margin:0 0 10px}
+.muted{color:#6c7687}
+.small{font-size:.82rem}
+.panel{background:white;border:1px solid #e0e5ed;border-radius:16px;padding:18px;margin:13px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.stat{background:#f1f4f9;padding:12px;border-radius:12px}
+.stat strong{display:block;font-size:1.45rem}
+.stat span{font-size:.78rem;color:#697487}
+button,input,select,textarea{font:inherit;border:1px solid #d5dce7;border-radius:10px;padding:10px;background:white;color:inherit}
+button{cursor:pointer;transition:background .15s,border-color .15s}
+button:hover:not(:disabled){background:#f8fafc}
+button.primary{background:#244d88;color:white;border-color:#244d88}
+button.primary:hover:not(:disabled){background:#1c3d6e}
+button.active{background:#e8effa;border-color:#9db3d4;color:#1c3d6e;font-weight:500}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav{justify-content:flex-start;margin:17px 0}
+.card{min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:24px 20px}
+.word-title{font-size:2.35rem;font-weight:700;letter-spacing:-0.01em;color:#141b29;line-height:1.2}
+.answer-box{width:100%;max-width:650px;text-align:left;border-top:1px solid #edf0f5;padding-top:16px;margin-top:4px;display:flex;flex-direction:column;gap:11px}
+.definition{font-size:1.22rem;font-weight:600;color:#202838;line-height:1.4}
+.example{font-size:.98rem;font-style:italic;color:#475569;background:#f8fafc;padding:10px 13px;border-left:3px solid #9db3d4;border-radius:0 8px 8px 0;line-height:1.45}
+.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.9rem}
+.meta-item{background:#f1f4f9;padding:9px 12px;border-radius:10px;line-height:1.4}
+.meta-label{font-size:.73rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:700;display:block;margin-bottom:2px}
+.hidden{display:none!important}
+.ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ratings button{padding:12px 6px;font-weight:500}
+.ratings button[data-rate="1"]:hover{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+.ratings button[data-rate="2"]:hover{border-color:#d97706;background:#fffbeb;color:#92400e}
+.ratings button[data-rate="3"]:hover{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.ratings button[data-rate="4"]:hover{border-color:#2563eb;background:#eff6ff;color:#1e40af}
+.ratings small{display:block;font-size:.73rem;opacity:.75;font-weight:400;margin-top:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-full{grid-column:1 / -1}
+label{display:block;font-size:.85rem;margin:6px 0 5px;color:#536074;font-weight:500}
+input,select,textarea{width:100%}
+textarea{min-height:130px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{color:#536074;font-weight:600;white-space:nowrap}
+td.word-cell{font-weight:600;color:#141b29;white-space:nowrap}
+td.def-cell{min-width:220px;max-width:380px;line-height:1.4}
+td.nowrap{white-space:nowrap}
+.scroll{overflow:auto}
+.notice{background:#fff7df;border:1px solid #f0dfad;border-radius:12px;padding:12px;font-size:.82rem;line-height:1.5}
+.banner{background:#e8effa;border:1px solid #bfd1ec;color:#1c3d6e;border-radius:10px;padding:9px 13px;font-size:.84rem;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.good{color:#187448;font-weight:500}
+.bad{color:#b91c1c;font-weight:500}
+.del-btn{padding:6px 10px;font-size:.8rem;color:#b91c1c;border-color:#fecaca}
+.del-btn:hover{background:#fef2f2}
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .fields,.meta-row{grid-template-columns:1fr}
+  .ratings{grid-template-columns:repeat(2,1fr)}
+  .word-title{font-size:1.95rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Advanced English Vocabulary</h1>
+      <div class="muted small">100 Words · FSRS-6</div>
+    </div>
+    <div class="actions">
+      <button id="export">Export Backup</button>
+      <button id="import">Import Backup</button>
+      <input id="file" type="file" accept="application/json" class="hidden">
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><strong id="dueN">0</strong><span>Due Now</span></div>
+    <div class="stat"><strong id="totalN">0</strong><span>Total Words</span></div>
+    <div class="stat"><strong id="reviewsN">0</strong><span>Total Reviews</span></div>
+    <div class="stat"><strong id="recallN">—</strong><span>Recent Recall</span></div>
+  </div>
+
+  <nav>
+    <button class="tab active" data-view="review">Review</button>
+    <button class="tab" data-view="add">Add Words</button>
+    <button class="tab" data-view="words">My Words</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </nav>
+
+  <!-- REVIEW TAB -->
+  <section id="review">
+    <div class="row">
+      <h2 id="queueHeading">Review Queue</h2>
+      <div class="actions">
+        <button id="practiceToggle">Practice All Words</button>
+      </div>
+    </div>
+
+    <div id="practiceBanner" class="banner hidden">
+      <span><strong>Practice All Words Mode:</strong> Studying all cards without changing FSRS schedules or review stats.</span>
+      <button id="exitPracticeBanner" class="small" style="padding:5px 10px">Exit Practice</button>
+    </div>
+
+    <div id="empty" class="panel muted">
+      You're all caught up! No cards are due right now. Add new words, use <strong>Practice All Words</strong> for extra study, or return later when cards become due.
+    </div>
+
+    <div id="study" class="hidden">
+      <div class="panel card">
+        <div class="muted small" id="faceLabel">FRONT</div>
+        <div class="word-title" id="frontWord"></div>
+
+        <div id="answer" class="answer-box hidden">
+          <div class="definition" id="backDef"></div>
+          <div class="example" id="backExample"></div>
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="meta-label">Synonyms</span>
+              <span id="backSynonyms"></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Antonym</span>
+              <span id="backAntonym"></span>
+            </div>
+          </div>
+        </div>
+
+        <button id="reveal" class="primary" style="margin-top:6px">Show Answer</button>
+      </div>
+
+      <div id="practiceControls" class="actions hidden" style="justify-content:center;margin-top:10px">
+        <button id="practiceNext" class="primary">Next Practice Word</button>
+        <button id="exitPracticeBtn">Return to Scheduled Reviews</button>
+      </div>
+
+      <div id="rate" class="hidden">
+        <p class="muted small" style="margin:6px 0 8px">How well did you recall this word?</p>
+        <div class="ratings">
+          <button data-rate="1">Again<small>Forgot</small></button>
+          <button data-rate="2">Hard<small>Struggled to remember</small></button>
+          <button data-rate="3">Good<small>Remembered</small></button>
+          <button data-rate="4">Easy<small>Very easy</small></button>
+        </div>
+      </div>
+    </div>
+
+    <p id="session" class="muted small" style="margin-top:12px"></p>
+  </section>
+
+  <!-- ADD WORDS TAB -->
+  <section id="add" class="hidden">
+    <div class="panel">
+      <h2>Add a Vocabulary Word</h2>
+      <div class="fields">
+        <div>
+          <label for="wWord">Word *</label>
+          <input id="wWord" placeholder="e.g., Acumen">
+        </div>
+        <div>
+          <label for="wAnt">Antonym *</label>
+          <input id="wAnt" placeholder="e.g., Obtuseness (or No direct antonym)">
+        </div>
+        <div class="field-full">
+          <label for="wDef">Definition *</label>
+          <input id="wDef" placeholder="e.g., The ability to make good judgments and quick decisions.">
+        </div>
+        <div class="field-full">
+          <label for="wEx">Example Sentence *</label>
+          <input id="wEx" placeholder="e.g., Her sharp business acumen turned the struggling startup into a market leader.">
+        </div>
+        <div class="field-full">
+          <label for="wSyn">Synonyms *</label>
+          <input id="wSyn" placeholder="e.g., Astuteness, shrewdness, insight, discernment">
+        </div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="primary" id="addOne">Add Word</button>
+      </div>
+      <p id="oneMsg" class="small muted"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Bulk Add Words</h2>
+      <p class="muted small">Enter one card per line using pipe separators: <code>Word | Definition | Example | Synonyms | Antonym</code></p>
+      <textarea id="bulk" placeholder="Acumen | The ability to make good judgments and quick decisions. | Her sharp business acumen saved the company. | Astuteness, shrewdness, insight | Obtuseness&#10;Trenchant | Vigorous or incisive in expression or style. | The critic wrote a trenchant analysis of the novel. | Incisive, cutting, keen | Vague"></textarea>
+      <div class="actions" style="margin-top:10px">
+        <button class="primary" id="addBulk">Add Word List</button>
+      </div>
+      <p id="bulkMsg" class="small muted"></p>
+    </div>
+  </section>
+
+  <!-- MY WORDS TAB -->
+  <section id="words" class="hidden">
+    <div class="row">
+      <h2>My Vocabulary Deck</h2>
+      <input id="search" placeholder="Search word, definition, example, synonym, antonym…" style="max-width:340px">
+    </div>
+    <div class="panel scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Word</th>
+            <th>Definition</th>
+            <th>Due Date</th>
+            <th>Reviews</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="none" class="muted small hidden">No matching words found.</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS TAB -->
+  <section id="settings" class="hidden">
+    <div class="panel">
+      <h2>Scheduling Settings</h2>
+      <label for="retention">Desired Retention: <b id="retLabel">90%</b></label>
+      <input id="retention" type="range" min="80" max="97" step="1" value="90">
+      <p class="muted small" style="line-height:1.5;margin:10px 0 14px">
+        Higher desired retention increases the target probability that you will remember a card when it comes due, which generally schedules <strong>more frequent reviews</strong>. Lower desired retention spaces reviews further apart. Changes apply to all future card ratings.
+      </p>
+      <button class="primary" id="saveSettings">Save Settings</button>
+      <p id="settingsMsg" class="small muted"></p>
+    </div>
+    <div class="notice">
+      Your vocabulary deck, scheduling states, and review history are stored locally in this browser under <code>english-vocab-fsrs6-v1</code>. Export regular JSON backups to keep your progress safe across devices or browser clears.
+    </div>
+  </section>
+
+  <div class="notice" style="margin-top:18px">
+    Powered by the official FSRS-6 spaced-repetition model via <b>ts-fsrs</b> 6.0.1 using default FSRS-6 weights. An internet connection is needed on first load to fetch the FSRS-6 module.
+  </div>
+</div>
+
+<script type="module">
+import { Rating } from "https://esm.sh/ts-fsrs@6.0.1";
+import {
+  FSRS6_DEFAULT_WEIGHTS,
+  FSRS6Model
+} from "https://esm.sh/ts-fsrs@6.0.1/models/fsrs-6";
+
+const model = FSRS6Model.create({
+  config: {
+    weights: FSRS6_DEFAULT_WEIGHTS,
+    enableShortTerm: true,
+    numRelearningSteps: 1
+  }
+});
+
+const ratings = {
+  1: Rating.Again,
+  2: Rating.Hard,
+  3: Rating.Good,
+  4: Rating.Easy
+};
+
+const DAY = 86400000;
+const KEY = "english-vocab-fsrs6-v1";
+
+// 100 unique advanced English vocabulary words (20 preserved originals + 80 curated additions)
+const SEED_WORDS = [
+  // Original 20 words (exact spellings and definitions preserved)
+  ["Perspicacious", "Keenly perceptive; quick to understand.", "Her perspicacious commentary immediately identified the flaw in the economic forecast.", "Astute, discerning, shrewd, insightful", "Obtuse"],
+  ["Obfuscate", "To make something unclear or confusing.", "Rather than answering directly, the spokesperson tried to obfuscate the issue with technical jargon.", "Muddy, obscure, cloud, befuddle", "Clarify"],
+  ["Pernicious", "Having a gradually harmful or destructive effect.", "The historian traced the pernicious influence of unchecked corruption on the republic.", "Insidious, deleterious, malign, baneful", "Benign"],
+  ["Ephemeral", "Lasting for only a very short time.", "Social media trends are often ephemeral, dominating conversation one week and vanishing the next.", "Fleeting, transient, transitory, evanescent", "Perpetual"],
+  ["Inchoate", "Just beginning; not fully developed or formed.", "The novelist had only an inchoate outline of the plot before she began drafting the first chapter.", "Nascent, rudimentary, embryonic, unformed", "Mature"],
+  ["Obdurate", "Stubbornly refusing to change one's opinion.", "Despite overwhelming evidence, the committee remained obdurate in its opposition to reform.", "Adamant, unyielding, inflexible, intractable", "Compliant"],
+  ["Sanguine", "Optimistic, especially in a difficult situation.", "Even after two quarters of declining revenue, the founder remained sanguine about long-term growth.", "Buoyant, confident, hopeful, upbeat", "Despondent"],
+  ["Laconic", "Using very few words; concise.", "Known for his laconic wit, the judge dismissed the convoluted argument in a single sentence.", "Terse, succinct, pithy, brusque", "Verbose"],
+  ["Recalcitrant", "Resistant to authority or control; uncooperative.", "The recalcitrant witness refused to answer the prosecutor's questions despite repeated warnings.", "Defiant, refractory, unruly, contumacious", "Amenable"],
+  ["Ubiquitous", "Present or found everywhere.", "Smartphones have become so ubiquitous that it is rare to see a commuter without one.", "Omnipresent, pervasive, universal, rife", "Rare"],
+  ["Vicissitude", "An unexpected change in circumstances or fortune.", "Having weathered every vicissitude of a forty-year career, she took the sudden merger in stride.", "Upheaval, fluctuation, vagary, reversal", "Stability"],
+  ["Esoteric", "Intended for or understood by a small, specialized group.", "The lecture delved into esoteric debates in quantum topology that baffled most of the audience.", "Arcane, abstruse, recondite, cryptic", "Accessible"],
+  ["Intransigent", "Unwilling to compromise or change one's position.", "Both factions adopted intransigent stances, bringing the peace negotiations to a standstill.", "Uncompromising, unbending, resolute, rigid", "Accommodating"],
+  ["Capricious", "Changing suddenly and unpredictably.", "Sailors must prepare for the capricious weather patterns of the North Atlantic.", "Fickle, mercurial, erratic, whimsical", "Steadfast"],
+  ["Munificent", "Extremely generous, especially with money or gifts.", "A munificent bequest from the alumnus funded full scholarships for dozens of students.", "Bountiful, magnanimous, lavish, philanthropic", "Parsimonious"],
+  ["Anodyne", "Not likely to offend; bland or soothing.", "The candidate offered anodyne platitudes instead of taking a stand on the controversial bill.", "Innocuous, bland, mild, palliative", "Provocative"],
+  ["Equivocal", "Ambiguous; open to multiple interpretations.", "The oracle's equivocal prophecy left the general uncertain whether victory or ruin awaited him.", "Ambiguous, vague, ambivalent, evasive", "Unequivocal"],
+  ["Prosaic", "Ordinary, unimaginative, or lacking distinction.", "Behind the glamorous reputation of espionage lies a great deal of prosaic paperwork.", "Mundane, pedestrian, banal, humdrum", "Imaginative"],
+  ["Fastidious", "Very attentive to detail; difficult to please.", "A fastidious archivist, he cataloged every manuscript with painstaking precision.", "Meticulous, scrupulous, punctilious, finicky", "Careless"],
+  ["Recondite", "Obscure and difficult to understand; little known.", "She spent years researching recondite medieval treatises housed in monastic libraries.", "Abstruse, arcane, esoteric, inscrutable", "Straightforward"],
+
+  // 80 Additional Advanced Vocabulary Words
+  ["Abstruse", "Difficult to understand; obscure and complex.", "The philosopher's abstruse prose required multiple readings to grasp its central thesis.", "Recondite, arcane, esoteric, impenetrable", "Lucid"],
+  ["Acumen", "The ability to make good judgments and quick, astute decisions.", "Her diplomatic acumen helped avert a crisis between the two neighboring states.", "Astuteness, shrewdness, discernment, perspicacity", "Obtuseness"],
+  ["Alacrity", "Brisk and cheerful readiness or eagerness.", "The volunteers accepted the challenging assignment with surprising alacrity.", "Eagerness, readiness, enthusiasm, promptness", "Reluctance"],
+  ["Ameliorate", "To make a bad or unsatisfactory situation better.", "New urban transit initiatives were designed to ameliorate severe rush-hour congestion.", "Improve, mitigate, alleviate, enhance", "Exacerbate"],
+  ["Aplomb", "Self-confidence or assurance, especially when in a demanding situation.", "She fielded hostile questions from the press corps with remarkable poise and aplomb.", "Poise, composure, assurance, sangfroid", "Discomposure"],
+  ["Apocryphal", "Of doubtful authenticity, although widely circulated as being true.", "Most historians dismiss the famous anecdote about the king's remark as apocryphal.", "Fictitious, unverified, spurious, legendary", "Authentic"],
+  ["Assiduous", "Showing great care, attention, and perseverance.", "Through assiduous fact-checking, the investigative team uncovered the discrepancy.", "Diligent, meticulous, industrious, sedulous", "Negligent"],
+  ["Cacophony", "A harsh, discordant mixture of sounds.", "A cacophony of car horns and construction drills echoed through the downtown canyon.", "Din, clamor, discord, racket", "Euphony"],
+  ["Castigate", "To reprimand or criticize someone severely.", "The editorial castigated the agency for failing to enforce basic environmental safeguards.", "Rebuke, berate, censure, excoriate", "Extol"],
+  ["Circumspect", "Wary and unwilling to take risks; cautious.", "Investors remained circumspect ahead of the central bank's interest rate announcement.", "Cautious, prudent, guarded, judicious", "Reckless"],
+  ["Cogent", "Clear, logical, and convincing.", "She presented a cogent case for revising the curriculum based on longitudinal studies.", "Compelling, persuasive, trenchant, incisive", "Unconvincing"],
+  ["Concomitant", "Naturally accompanying or associated with something.", "Rapid industrialization brought concomitant challenges in housing and public sanitation.", "Accompanying, attendant, collateral, corollary", "Unrelated"],
+  ["Contumacious", "Stubbornly or willfully disobedient to authority.", "The court held the contumacious litigant in contempt after repeated refusals to comply.", "Rebellious, insubordinate, defiant, recalcitrant", "Obedient"],
+  ["Corroborate", "To confirm or give support to a statement, theory, or finding.", "Independent satellite imagery corroborated the researchers' reports of glacial retreat.", "Confirm, verify, substantiate, validate", "Refute"],
+  ["Deleterious", "Causing harm or damage.", "Chronic sleep deprivation has deleterious effects on memory consolidation and focus.", "Harmful, detrimental, injurious, pernicious", "Beneficial"],
+  ["Desultory", "Lacking a plan, purpose, or enthusiasm; occurring randomly.", "After midnight, their conversation drifted into desultory remarks about old movies.", "Aimless, haphazard, sporadic, rambling", "Methodical"],
+  ["Didactic", "Intended to teach, particularly in having moral instruction as an ulterior motive.", "While entertaining, the fable carries a distinctly didactic message about humility.", "Instructive, pedagogical, moralistic, edifying", "No direct antonym"],
+  ["Diffident", "Modest or shy because of a lack of self-confidence.", "Though brilliant in his field, he was diffident when speaking before large crowds.", "Shy, bashful, unassuming, hesitant", "Confident"],
+  ["Disparate", "Essentially different in kind; not allowing comparison.", "The anthology weaves together disparate voices from across five continents.", "Divergent, contrasting, dissimilar, heterogeneous", "Homogeneous"],
+  ["Dissemble", "To conceal one's true motives, feelings, or beliefs.", "An experienced negotiator knows when an opponent is trying to dissemble behind polite smiles.", "Feign, dissimulate, mask, prevaricate", "Reveal"],
+  ["Dogmatic", "Inclined to lay down principles as undeniably true without consideration of evidence.", "Good science requires questioning assumptions rather than clinging to dogmatic orthodoxy.", "Doctrinaire, rigid, authoritarian, opinionated", "Open-minded"],
+  ["Edify", "To instruct or improve someone morally or intellectually.", "The museum's curated lectures aim to edify visitors as well as showcase rare artifacts.", "Enlighten, educate, instruct, elevate", "Corrupt"],
+  ["Elegiac", "Having a mournful, melancholic, or plaintive quality, especially lamenting the past.", "The memoir strikes an elegiac tone as it recalls a vanished coastal community.", "Mournful, plaintive, melancholic, lamenting", "Jubilant"],
+  ["Enervate", "To cause someone to feel drained of energy or vitality; weaken.", "The oppressive midday humidity seemed to enervate the entire expedition.", "Exhaust, debilitate, sap, fatigue", "Invigorate"],
+  ["Ennui", "A feeling of listlessness and dissatisfaction arising from a lack of occupation or excitement.", "A lingering sense of ennui settled over the protagonist during the long winter months.", "Boredom, tedium, languor, listlessness", "Excitement"],
+  ["Erudite", "Having or showing great knowledge or learning.", "Her erudite footnotes illuminated obscure classical allusions throughout the poem.", "Scholarly, learned, lettered, intellectual", "Ignorant"],
+  ["Evanescent", "Soon passing out of sight, memory, or existence; quickly fading.", "The rainbow over the harbor was evanescent, dissolving within seconds.", "Fleeting, ephemeral, transient, vanishing", "Permanent"],
+  ["Exculpate", "To show or declare that someone is not guilty of wrongdoing.", "Newly discovered correspondence served to exculpate the official decades after the trial.", "Absolve, acquit, exonerate, vindicate", "Incriminate"],
+  ["Exigent", "Pressing; demanding immediate attention.", "Emergency triage prioritizes patients with the most exigent medical needs.", "Urgent, pressing, acute, imperative", "Trivial"],
+  ["Fecund", "Producing or capable of producing an abundance of offspring or new growth; intellectually fertile.", "The 1920s proved to be an extraordinarily fecund period for modernist literature.", "Fertile, prolific, productive, generative", "Barren"],
+  ["Garrulous", "Excessively talkative, especially on trivial matters.", "A garrulous seatmate turned the two-hour train ride into an uninterrupted monologue.", "Loquacious, voluble, chatty, verbose", "Taciturn"],
+  ["Grandiloquent", "Pompous or extravagant in language, style, or manner, especially to impress.", "Behind the grandiloquent phrases lay a surprisingly simple budget proposal.", "Pompous, bombastic, turgid, magniloquent", "Unpretentious"],
+  ["Gregarious", "Fond of company; sociable.", "Her gregarious nature made her the natural organizer of every neighborhood gathering.", "Sociable, convivial, outgoing, affable", "Reclusive"],
+  ["Iconoclast", "A person who attacks cherished beliefs or institutions.", "As an architectural iconoclast, he rejected classical symmetry in favor of raw concrete forms.", "Nonconformist, rebel, dissident, heretic", "Conformist"],
+  ["Ignominious", "Deserving or causing public disgrace or shame.", "The defending champions suffered an ignominious first-round exit.", "Humiliating, disgraceful, inglorious, shameful", "Glorious"],
+  ["Impecunious", "Having little or no money.", "Many celebrated writers spent their early careers in impecunious obscurity.", "Penniless, indigent, impoverished, destitute", "Affluent"],
+  ["Impervious", "Not allowing fluid to pass through; unable to be affected by.", "The seasoned negotiator remained impervious to personal insults during the debate.", "Impenetrable, immune, invulnerable, resistant", "Susceptible"],
+  ["Implacable", "Unable to be placated or appeased; relentless.", "Time proved an implacable adversary to the eroding coastal fortress.", "Relentless, inexorable, unappeasable, ruthless", "Placable"],
+  ["Impugn", "To dispute the truth, validity, or honesty of a statement or motive.", "The defense attorney sought to impugn the credibility of the sole eyewitness.", "Challenge, question, dispute, disparage", "Validate"],
+  ["Ineluctable", "Unable to be resisted or avoided; inescapable.", "The essay traces the ineluctable consequences of unchecked deforestation.", "Inevitable, inescapable, inexorable, unavoidable", "Avoidable"],
+  ["Inimical", "Tending to obstruct or harm; unfriendly or hostile.", "Excessive bureaucracy is often inimical to rapid scientific innovation.", "Hostile, adverse, antagonistic, detrimental", "Favorable"],
+  ["Inscrutable", "Impossible to understand or interpret.", "His inscrutable expression gave no hint of whether he favored or opposed the motion.", "Enigmatic, unfathomable, mysterious, opaque", "Transparent"],
+  ["Insidious", "Proceeding in a gradual, subtle way, but with harmful effects.", "Confirmation bias is an insidious obstacle to objective decision-making.", "Stealthy, subtle, pernicious, treacherous", "Overt"],
+  ["Invective", "Insulting, abusive, or highly critical language.", "Political discourse suffers when reasoned debate gives way to partisan invective.", "Abuse, vituperation, obloquy, diatribe", "Praise"],
+  ["Languid", "Displaying or having a disinclination for physical exertion or effort; slow and relaxed.", "They spent a languid afternoon reading under the shade of the olive trees.", "Leisurely, unhurried, listless, lethargic", "Energetic"],
+  ["Lugubrious", "Looking or sounding sad and dismal.", "The cello solo lent a lugubrious atmosphere to the final scene of the film.", "Mournful, gloomy, doleful, melancholy", "Cheerful"],
+  ["Mendacious", "Not telling the truth; lying.", "Investigators uncovered a pattern of mendacious claims in the company's filings.", "Deceitful, untruthful, dishonest, duplicitous", "Truthful"],
+  ["Mercurial", "Subject to sudden or unpredictable changes of mood or mind.", "Working for a mercurial director meant adapting to shifting priorities every morning.", "Volatile, capricious, fickle, erratic", "Steadfast"],
+  ["Misanthrope", "A person who dislikes humankind and avoids human society.", "Despite his reputation as a misanthrope, he maintained warm correspondences with close friends.", "Cynic, recluse, curmudgeon, loner", "Philanthropist"],
+  ["Nefarious", "Wicked or criminal.", "Cybersecurity analysts thwarted a nefarious scheme to infiltrate the hospital network.", "Wicked, villainous, heinous, iniquitous", "Virtuous"],
+  ["Obsequious", "Obedient or attentive to an excessive or servile degree.", "The novel satirizes the obsequious courtiers who flattered the monarch's every whim.", "Sycophantic, servile, fawning, ingratiating", "Assertive"],
+  ["Opprobrium", "Harsh criticism or censure; public disgrace arising from shameful conduct.", "The executive faced widespread public opprobrium after the safety cover-up came to light.", "Disgrace, censure, condemnation, infamy", "Honor"],
+  ["Ostentatious", "Characterized by vulgar or pretentious display; designed to impress or attract notice.", "Preferring understated elegance, she avoided ostentatious jewelry and luxury logos.", "Showy, flamboyant, pretentious, gaudy", "Modest"],
+  ["Panacea", "A solution or remedy for all difficulties or diseases.", "Technology is a powerful tool in education, though it is no panacea for systemic inequality.", "Cure-all, elixir, nostrum, universal remedy", "No direct antonym"],
+  ["Parsimonious", "Unwilling to spend money or use resources; stingy.", "A parsimonious budget left the laboratory without essential diagnostic equipment.", "Frugal, miserly, stingy, penurious", "Munificent"],
+  ["Pedantic", "Excessively concerned with minor details and rules or with displaying academic learning.", "His pedantic insistence on obscure grammar rules distracted from the essay's larger insight.", "Doctrinaire, finicky, punctilious, hairsplitting", "Informal"],
+  ["Pellucid", "Translucently clear; easily understood.", "Her pellucid explanation made complex thermodynamic principles accessible to beginners.", "Clear, lucid, transparent, limpid", "Murky"],
+  ["Perfidious", "Deceitful and untrustworthy.", "In the tragedy, the king is betrayed by his most trusted and perfidious counselor.", "Treacherous, faithless, disloyal, traitorous", "Loyal"],
+  ["Phlegmatic", "Having an unemotional and stolidly calm disposition.", "His phlegmatic temperament kept the entire flight crew calm during severe turbulence.", "Stoic, impassive, composed, unexcitable", "Excitable"],
+  ["Platitude", "A remark or statement, especially one with a moral content, that has been used too often to be interesting or thoughtful.", "Instead of offering concrete assistance, the brochure relied on tired platitudes.", "Cliché, truism, banality, bromide", "Originality"],
+  ["Polemic", "A strong verbal or written attack on someone or something.", "The pamphlet was a fiery polemic against the prevailing economic policies of the decade.", "Diatribe, tirade, invective, critique", "Encomium"],
+  ["Proclivity", "A tendency to choose or do something regularly; an inclination.", "From childhood, she showed a strong proclivity for solving intricate mathematical puzzles.", "Inclination, propensity, penchant, predisposition", "Aversion"],
+  ["Profligate", "Recklessly extravagant or wasteful in the use of resources.", "Profligate spending during the boom years left the municipality unprepared for the downturn.", "Wasteful, extravagant, prodigal, spendthrift", "Thrifty"],
+  ["Pugnacious", "Eager or quick to argue, quarrel, or fight.", "The pugnacious debater relished challenging his opponents' premises from the outset.", "Combative, belligerent, quarrelsome, bellicose", "Peaceable"],
+  ["Quixotic", "Exceedingly idealistic; unrealistic and impractical.", "Building a self-sustaining colony on the barren island was a noble yet quixotic venture.", "Idealistic, utopian, romantic, visionary", "Pragmatic"],
+  ["Rancor", "Bitterness or resentfulness, especially when long-standing.", "They resolved to settle the dispute without rancor for the sake of future collaboration.", "Bitterness, animosity, resentment, malice", "Amity"],
+  ["Rapacious", "Aggressively greedy or grasping.", "Rapacious logging practices stripped the watershed of its old-growth timber.", "Greedy, avaricious, predatory, ravenous", "Generous"],
+  ["Redoubtable", "Formidable, especially as an opponent.", "She proved to be a redoubtable trial lawyer whose cross-examinations were legendary.", "Formidable, fearsome, imposing, redoubted", "Feeble"],
+  ["Sagacious", "Having or showing keen mental discernment and good judgment; wise.", "The sagacious elder mediated the boundary dispute with fairness and foresight.", "Wise, perceptive, judicious, perspicacious", "Foolish"],
+  ["Salubrious", "Health-giving; healthy.", "Doctors recommended the salubrious mountain air for patients recovering from respiratory illness.", "Healthful, wholesome, beneficial, restorative", "Unhealthy"],
+  ["Sanctimonious", "Making a show of being morally superior to other people.", "Listeners bristled at the commentator's sanctimonious lecture on personal responsibility.", "Self-righteous, holier-than-thou, pious, smug", "Humble"],
+  ["Sardonic", "Grimly mocking or cynical.", "The novel's narrator observes high society with a sharp, sardonic wit.", "Cynical, mocking, satirical, derisive", "Earnest"],
+  ["Sycophant", "A person who acts obsequiously toward someone important in order to gain advantage.", "Surrounded by sycophants, the executive rarely heard honest feedback about failing products.", "Flatterer, toady, fawner, lickspittle", "Critic"],
+  ["Taciturn", "Reserved or uncommunicative in speech; saying little.", "Though taciturn in large meetings, he wrote deeply expressive letters to his colleagues.", "Reticent, quiet, laconic, tight-lipped", "Garrulous"],
+  ["Trenchant", "Vigorous or incisive in expression or style.", "Her trenchant critique exposed the methodological flaws in the widely cited study.", "Incisive, keen, penetrating, cutting", "Vague"],
+  ["Truculent", "Eager or quick to argue or fight; aggressively defiant.", "The witness's truculent demeanor alienated the jury almost immediately.", "Defiant, belligerent, pugnacious, confrontational", "Docile"],
+  ["Venerate", "To regard with great respect; revere.", "Generations of mathematicians continue to venerate Emmy Noether for her foundational theorems.", "Revere, esteem, honor, respect", "Despise"],
+  ["Verisimilitude", "The appearance of being true or real.", "Meticulous period costumes and dialogue gave the historical drama remarkable verisimilitude.", "Realism, authenticity, plausibility, credibility", "Implausibility"],
+  ["Vituperate", "To blame or insult someone in strong or violent language.", "Rather than addressing the policy's merits, the rival factions chose to vituperate each other.", "Revile, berate, castigate, vilify", "Praise"],
+  ["Zealous", "Having or showing great energy or enthusiasm in pursuit of a cause or objective.", "Zealous volunteers canvassed every neighborhood ahead of the voter registration deadline.", "Fervent, ardent, passionate, devoted", "Apathetic"]
+];
+
+function createDefaultState() {
+  const now = Date.now();
+  return {
+    cards: SEED_WORDS.map((w, i) => ({
+      id: "seed-en-" + i,
+      word: w[0],
+      definition: w[1],
+      example: w[2],
+      synonyms: w[3],
+      antonym: w[4],
+      dueAt: now,
+      memoryState: null,
+      lastReviewAt: null,
+      reps: 0,
+      history: []
+    })),
+    retention: 0.90
+  };
+}
+
+let data;
+try {
+  const raw = localStorage.getItem(KEY);
+  data = raw ? JSON.parse(raw) : createDefaultState();
+  if (!data || !Array.isArray(data.cards)) {
+    data = createDefaultState();
+  }
+  if (typeof data.retention !== "number" || data.retention < 0.80 || data.retention > 0.97) {
+    data.retention = 0.90;
+  }
+} catch {
+  data = createDefaultState();
+}
+
+let current = null;
+let shown = false;
+let sessionN = 0;
+let practiceMode = false;
+let practiceIndex = 0;
+
+const $ = (s) => document.querySelector(s);
+
+function safe(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (err) {
+    console.error("Failed to save to localStorage:", err);
+  }
+  renderStats();
+  renderWordTable();
+}
+
+function renderStats() {
+  const now = Date.now();
+  const dueCount = data.cards.filter((c) => c.dueAt <= now).length;
+  const totalCount = data.cards.length;
+  const totalReviews = data.cards.reduce((sum, c) => sum + (c.reps || 0), 0);
+
+  // Gather all review entries sorted chronologically so the most recent 40 are evaluated
+  const allLogs = data.cards
+    .flatMap((c) => c.history || [])
+    .sort((a, b) => (a.at || 0) - (b.at || 0));
+  const recentLogs = allLogs.slice(-40);
+
+  $("#dueN").textContent = dueCount;
+  $("#totalN").textContent = totalCount;
+  $("#reviewsN").textContent = totalReviews;
+  $("#recallN").textContent = recentLogs.length
+    ? Math.round((recentLogs.filter((x) => x.rating >= 3).length / recentLogs.length) * 100) + "%"
+    : "—";
+}
+
+function renderWordTable() {
+  const q = ($("#search").value || "").trim().toLowerCase();
+  const filtered = data.cards.filter((c) =>
+    [c.word, c.definition, c.example, c.synonyms, c.antonym]
+      .join(" ")
+      .toLowerCase()
+      .includes(q)
+  );
+
+  $("#rows").innerHTML = filtered
+    .map(
+      (c) => `<tr>
+        <td class="word-cell">${safe(c.word)}</td>
+        <td class="def-cell">${safe(c.definition)}</td>
+        <td class="nowrap">${new Date(c.dueAt).toLocaleDateString()}</td>
+        <td class="nowrap">${c.reps || 0}</td>
+        <td class="nowrap"><button class="del-btn" data-del="${safe(c.id)}">Delete</button></td>
+      </tr>`
+    )
+    .join("");
+
+  $("#none").classList.toggle("hidden", filtered.length > 0);
+
+  document.querySelectorAll("[data-del]").forEach((btn) => {
+    btn.onclick = () => {
+      const target = data.cards.find((c) => c.id === btn.dataset.del);
+      if (!target) return;
+      if (confirm(`Delete "${target.word}" from your vocabulary deck?`)) {
+        data.cards = data.cards.filter((c) => c.id !== btn.dataset.del);
+        save();
+        if (current && current.id === btn.dataset.del) {
+          nextCard();
+        }
+      }
+    };
+  });
+}
+
+function getDueCards() {
+  const now = Date.now();
+  return data.cards
+    .filter((c) => c.dueAt <= now)
+    .sort((a, b) => a.dueAt - b.dueAt);
+}
+
+function updatePracticeUI() {
+  $("#practiceToggle").textContent = practiceMode
+    ? "Exit Practice Mode"
+    : "Practice All Words";
+  $("#practiceToggle").classList.toggle("active", practiceMode);
+  $("#practiceBanner").classList.toggle("hidden", !practiceMode);
+  $("#queueHeading").textContent = practiceMode
+    ? `Practice All Words (${data.cards.length} total)`
+    : "Review Queue";
+}
+
+function nextCard() {
+  updatePracticeUI();
+  const pool = practiceMode ? data.cards : getDueCards();
+
+  if (practiceMode && pool.length) {
+    if (practiceIndex >= pool.length) practiceIndex = 0;
+    current = pool[practiceIndex];
+    practiceIndex = (practiceIndex + 1) % pool.length;
+  } else {
+    current = pool[0] || null;
+  }
+
+  shown = false;
+  $("#empty").classList.toggle("hidden", !!current);
+  $("#study").classList.toggle("hidden", !current);
+  $("#faceLabel").textContent = practiceMode ? "PRACTICE · FRONT" : "FRONT";
+  $("#answer").classList.add("hidden");
+  $("#rate").classList.add("hidden");
+  $("#practiceControls").classList.add("hidden");
+  $("#reveal").classList.remove("hidden");
+
+  $("#session").textContent = sessionN
+    ? `${sessionN} scheduled review${sessionN === 1 ? "" : "s"} completed this session.`
+    : "";
+
+  if (current) {
+    $("#frontWord").textContent = current.word;
+    $("#backDef").textContent = current.definition;
+    $("#backExample").textContent = `“${current.example}”`;
+    $("#backSynonyms").textContent = current.synonyms;
+    $("#backAntonym").textContent = current.antonym;
+  }
+}
+
+$("#reveal").onclick = () => {
+  if (!current) return;
+  shown = true;
+  $("#faceLabel").textContent = practiceMode ? "PRACTICE · BACK" : "BACK";
+  $("#answer").classList.remove("hidden");
+  $("#reveal").classList.add("hidden");
+  if (practiceMode) {
+    $("#practiceControls").classList.remove("hidden");
+  } else {
+    $("#rate").classList.remove("hidden");
+  }
+};
+
+function setPracticeMode(enabled) {
+  practiceMode = enabled;
+  practiceIndex = 0;
+  nextCard();
+}
+
+$("#practiceToggle").onclick = () => setPracticeMode(!practiceMode);
+$("#exitPracticeBanner").onclick = () => setPracticeMode(false);
+$("#exitPracticeBtn").onclick = () => setPracticeMode(false);
+$("#practiceNext").onclick = () => nextCard();
+
+function grade(card, rating) {
+  const now = Date.now();
+
+  const elapsed = card.lastReviewAt
+    ? Math.max(0, (now - card.lastReviewAt) / DAY)
+    : 0;
+
+  const memory = model.step({
+    memoryState: card.memoryState ?? null,
+    rating: ratings[rating],
+    elapsedDays: elapsed
+  });
+
+  const days = model.nextInterval(memory, data.retention);
+
+  card.memoryState = memory;
+  card.lastReviewAt = now;
+  card.dueAt = now + Math.max(1, days) * DAY;
+  card.reps = (card.reps || 0) + 1;
+
+  card.history = card.history || [];
+
+  card.history.push({
+    at: now,
+    rating,
+    intervalDays: days,
+    memoryState: memory
+  });
+}
+
+document.querySelectorAll("[data-rate]").forEach((btn) => {
+  btn.onclick = () => {
+    if (!current || !shown || practiceMode) return;
+    grade(current, Number(btn.dataset.rate));
+    sessionN++;
+    save();
+    nextCard();
+  };
+});
+
+function generateId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return "card-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9);
+}
+
+function addCard(word, definition, example, synonyms, antonym) {
+  const w = String(word ?? "").trim();
+  const def = String(definition ?? "").trim();
+  const ex = String(example ?? "").trim();
+  const syn = String(synonyms ?? "").trim();
+  const ant = String(antonym ?? "").trim();
+
+  if (!w || !def || !ex || !syn || !ant) {
+    throw new Error("All five fields (Word, Definition, Example, Synonyms, Antonym) are required.");
+  }
+
+  const exists = data.cards.some(
+    (c) => c.word.trim().toLowerCase() === w.toLowerCase()
+  );
+  if (exists) {
+    throw new Error(`"${w}" is already in your vocabulary deck.`);
+  }
+
+  data.cards.push({
+    id: generateId(),
+    word: w,
+    definition: def,
+    example: ex,
+    synonyms: syn,
+    antonym: ant,
+    dueAt: Date.now(),
+    memoryState: null,
+    lastReviewAt: null,
+    reps: 0,
+    history: []
+  });
+}
+
+$("#addOne").onclick = () => {
+  const msg = $("#oneMsg");
+  try {
+    addCard(
+      $("#wWord").value,
+      $("#wDef").value,
+      $("#wEx").value,
+      $("#wSyn").value,
+      $("#wAnt").value
+    );
+    ["#wWord", "#wDef", "#wEx", "#wSyn", "#wAnt"].forEach((sel) => {
+      $(sel).value = "";
+    });
+    save();
+    msg.textContent = "Word added and ready for review.";
+    msg.className = "small good";
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = "small bad";
+  }
+};
+
+$("#addBulk").onclick = () => {
+  const msg = $("#bulkMsg");
+  const lines = $("#bulk")
+    .value.split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+  if (!lines.length) {
+    msg.textContent = "Please enter at least one line to bulk add.";
+    msg.className = "small bad";
+    return;
+  }
+
+  let added = 0;
+  const errors = [];
+
+  lines.forEach((line, idx) => {
+    const parts = line.split("|").map((x) => x.trim());
+    if (parts.length !== 5) {
+      errors.push(`Line ${idx + 1}: expected 5 fields separated by "|"`);
+      return;
+    }
+    try {
+      addCard(parts[0], parts[1], parts[2], parts[3], parts[4]);
+      added++;
+    } catch (err) {
+      errors.push(`Line ${idx + 1}: ${err.message}`);
+    }
+  });
+
+  if (added > 0) {
+    save();
+    if (errors.length === 0) {
+      $("#bulk").value = "";
+    }
+  }
+
+  const summary = `Added ${added} word${added === 1 ? "" : "s"}.`;
+  msg.textContent = errors.length ? `${summary} Errors: ${errors.join(" | ")}` : summary;
+  msg.className = errors.length ? "small bad" : "small good";
+};
+
+// Navigation Tabs
+document.querySelectorAll(".tab").forEach((tabBtn) => {
+  tabBtn.onclick = () => {
+    const view = tabBtn.dataset.view;
+    document.querySelectorAll(".app > section").forEach((sec) => {
+      sec.classList.add("hidden");
+    });
+    $("#" + view).classList.remove("hidden");
+
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.classList.toggle("active", b === tabBtn);
+    });
+
+    if (view === "review") nextCard();
+    if (view === "words") renderWordTable();
+  };
+});
+
+$("#search").oninput = renderWordTable;
+
+// Settings
+const initialPercent = Math.round(data.retention * 100);
+$("#retention").value = initialPercent;
+$("#retLabel").textContent = initialPercent + "%";
+
+$("#retention").oninput = (e) => {
+  $("#retLabel").textContent = e.target.value + "%";
+  $("#settingsMsg").textContent = "";
+};
+
+$("#saveSettings").onclick = () => {
+  const value = Number($("#retention").value) / 100;
+  if (!Number.isFinite(value) || value < 0.80 || value > 0.97) {
+    $("#settingsMsg").textContent = "Choose a retention value between 80% and 97%.";
+    $("#settingsMsg").className = "small bad";
+    return;
+  }
+  data.retention = value;
+  save();
+  $("#settingsMsg").textContent = "Settings saved. New ratings will use " + Math.round(value * 100) + "% desired retention.";
+  $("#settingsMsg").className = "small good";
+};
+
+// Export a portable JSON backup of this English deck only.
+$("#export").onclick = () => {
+  const backup = {
+    app: "advanced-english-vocabulary-fsrs6",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "english-vocabulary-fsrs6-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+// Import only a valid English-deck backup. This never reads or writes the Arabic site's key.
+$("#import").onclick = () => $("#file").click();
+
+$("#file").onchange = async (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = parsed && parsed.data ? parsed.data : parsed;
+    if (!incoming || !Array.isArray(incoming.cards)) {
+      throw new Error("This file does not contain a valid vocabulary deck.");
+    }
+    if (!confirm("Import this backup and replace the current English vocabulary deck on this browser? Export a backup first if you want to preserve the current deck.")) {
+      event.target.value = "";
+      return;
+    }
+
+    const cards = incoming.cards.map((c, index) => {
+      if (!c || typeof c !== "object") throw new Error("A card in the backup is invalid.");
+      const word = String(c.word ?? "").trim();
+      const definition = String(c.definition ?? "").trim();
+      const example = String(c.example ?? "").trim();
+      const synonyms = String(c.synonyms ?? "").trim();
+      const antonym = String(c.antonym ?? "").trim();
+      if (!word || !definition || !example || !synonyms || !antonym) {
+        throw new Error("Every imported card must have a word, definition, example, synonyms, and antonym.");
+      }
+      const dueAt = Number(c.dueAt);
+      return {
+        id: String(c.id || ("imported-" + index + "-" + generateId())),
+        word, definition, example, synonyms, antonym,
+        dueAt: Number.isFinite(dueAt) ? dueAt : Date.now(),
+        memoryState: c.memoryState ?? null,
+        lastReviewAt: Number.isFinite(Number(c.lastReviewAt)) ? Number(c.lastReviewAt) : null,
+        reps: Number.isFinite(Number(c.reps)) && Number(c.reps) >= 0 ? Number(c.reps) : 0,
+        history: Array.isArray(c.history) ? c.history : []
+      };
+    });
+
+    const names = cards.map(c => c.word.toLowerCase());
+    if (new Set(names).size !== names.length) {
+      throw new Error("The backup contains duplicate word names. Resolve those duplicates and try again.");
+    }
+    const retention = Number(incoming.retention);
+    data = {
+      cards,
+      retention: Number.isFinite(retention) && retention >= 0.80 && retention <= 0.97 ? retention : 0.90
+    };
+    current = null;
+    shown = false;
+    practiceMode = false;
+    practiceIndex = 0;
+    sessionN = 0;
+    $("#retention").value = Math.round(data.retention * 100);
+    $("#retLabel").textContent = Math.round(data.retention * 100) + "%";
+    save();
+    nextCard();
+    alert("English vocabulary backup imported successfully.");
+  } catch (err) {
+    alert("Could not import backup: " + (err && err.message ? err.message : "Unknown error"));
+  } finally {
+    event.target.value = "";
+  }
+};
+
+// Initial render.
+renderStats();
+renderWordTable();
+nextCard();
+</script>
+</body>
+</html>
